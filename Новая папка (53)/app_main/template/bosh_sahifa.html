@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mening Postlarim</title>
+</head>
+<body>
+    <h1>Bosh sahifa: Postlar ro'yxati</h1>
+    <hr>
+
+    {% for post in posts %}
+        <div style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.description }}</p>
+            <small>Yaratilgan vaqti: {{ post.created|date:"d.m.Y H:i" }}</small>
+        </div>
+    {% empty %}
+        <p>Hozircha hech qanday post yo'q.</p>
+    {% endfor %}
+</body>
+</html>
